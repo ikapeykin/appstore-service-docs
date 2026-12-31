@@ -1,0 +1,136 @@
+:root {
+  color-scheme: dark;
+  --jade: #8de7df;
+  --text: #d3e2e8;
+  --cream: #fff1d2;
+  --amber: #f0c67f;
+  --dim: #9eb4bf;
+  --line: #334858;
+  --ink: #08141f;
+  --page: 1080px;
+}
+* { box-sizing: border-box }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 75% 0, #122e40, var(--ink) 66%);
+  color: var(--text);
+  font: 1.03rem/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  overflow-wrap: anywhere;
+}
+.wrap { width: min(var(--page), 90vw); margin-inline: auto }
+a { color: var(--jade); text-underline-offset: .22em; text-decoration-thickness: .075em }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px }
+a:hover { color: white }
+h1, h2, h3, p { margin: 0 }
+h1, h2, .brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: bold;
+  color: var(--cream);
+  line-height: 1.12;
+}
+h1 { font-size: clamp(2.6rem, 5.2vw, 4.65rem); letter-spacing: -.04em }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.35rem); letter-spacing: -.025em }
+h3 { color: var(--cream); font-size: 1.12rem }
+strong { color: #ffe4b9 }
+p + p { margin-top: .9rem }
+.skip { position: absolute; transform: translateY(-200%); background: var(--ink); padding: 1rem; z-index: 1 }
+.skip:focus { transform: none }
+header { background: #06121bea; border-bottom: 1px solid var(--line) }
+.header, nav, .brand, .footer { display: flex; align-items: center }
+.header, .footer { justify-content: space-between; gap: .75rem; min-height: 77px }
+.brand { min-height: 44px; font-size: 1.25rem; text-decoration: none; gap: .84rem }
+.gem {
+  width: 20px; height: 28px; display: inline-block; flex: none;
+  background: conic-gradient(from 25deg, #1d7b8b, #b3fff9 23%, #136b78 42%, #66efec 63%, #44879b 81%, #d2ffff);
+  clip-path: polygon(50% 0, 100% 41%, 50% 100%, 0 41%);
+}
+nav { gap: clamp(15px, 3.6vw, 42px) }
+nav a, .footer a {
+  color: #d0e1e9; display: inline-flex; min-height: 44px;
+  align-items: center; font-weight: 600; text-decoration: none;
+}
+nav a[aria-current] { color: var(--amber); box-shadow: inset 0 -2px var(--amber) }
+.hero {
+  position: relative; overflow: hidden;
+  isolation: isolate; background: #091b29;
+  border-bottom: 1px solid #54616a;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(90deg, #091b29 44%, #091b2922 76%, #091b2999 100%),
+              url("citadel.png") right 24% / max(56%, 540px) auto no-repeat;
+}
+.hero .wrap { padding-block: clamp(52px, 7vw, 94px); min-height: 338px; display: flex; flex-direction: column; justify-content: center }
+.eyebrow {
+  text-transform: uppercase; color: var(--jade); text-shadow: 0 1px 5px #071622;
+  font-size: .75rem; font-weight: 760; letter-spacing: .17em;
+}
+.eyebrow + h1, .eyebrow + h2 { margin-top: .75rem }
+.hero p:last-child { margin-top: 1rem; max-width: min(45%, 465px); font-size: 1.15rem; line-height: 1.55; color: #f3f7fa }
+.body {
+  display: grid; grid-template-columns: minmax(178px, 1fr) minmax(0, 3fr);
+  column-gap: clamp(44px, 7vw, 90px); padding-block: clamp(42px, 6vw, 82px);
+}
+aside { min-width: 0 }
+aside div { position: sticky; top: 28px }
+aside .eyebrow { color: var(--amber); margin-bottom: .45rem }
+aside a { display: flex; align-items: center; min-height: 44px; color: var(--text); text-decoration: none; line-height: 1.32 }
+aside a::before { content: "◆"; flex: none; font-size: .5rem; color: #62c6cd; margin-right: .84rem }
+section { scroll-margin-top: 20px }
+section + section { margin-top: 2.9rem }
+section > h2 { margin-bottom: 1.15rem }
+section > p { max-width: 68ch }
+ol, ul { margin: .8rem 0 0; padding-left: 1.4rem }
+li { padding-left: .3rem; margin-block: .45rem }
+li::marker { font-weight: bold; color: var(--amber) }
+details { border-top: 1px solid var(--line) }
+details:last-child { border-bottom: 1px solid var(--line) }
+summary {
+  color: var(--cream); font-weight: 675;
+  padding: 1rem 2rem 1rem 0; cursor: pointer; list-style: none;
+  position: relative; line-height: 1.4;
+}
+summary::-webkit-details-marker { display:none }
+summary::after { content: "+"; position: absolute; right: .3rem; top: .8rem; color: var(--jade); font-size: 1.4rem; font-weight: 400 }
+details[open] summary::after { content: "−" }
+details p { padding-right: 1.5rem; padding-bottom: 1.2rem }
+details[open] summary { padding-bottom: .55rem }
+.callout {
+  border-inline-start: 3px solid var(--amber);
+  background: linear-gradient(125deg,#183342,#10202d);
+  padding: clamp(1.25rem,3vw,2rem);
+}
+.callout h2 { font-size: 1.68rem }
+.callout address { margin-top: 1rem; font-style: normal }
+.callout address a { font-weight: bold }
+footer { background: #05111a; border-top: 1px solid var(--line); font-size: .92rem }
+.footer { min-height: 94px }
+.footer span { color: var(--dim) }
+.footer a { color: var(--jade) }
+@media (min-width:1450px) {
+  .hero::before {
+    background: linear-gradient(90deg, #091b29 calc(50% - 100px), #091b2922 calc(50% + 352px), #091b29 calc(50% + 780px)),
+                url("citadel.png") calc(50% + 340px) 25% / 880px auto no-repeat;
+  }
+}
+@media (max-width:760px) {
+  .header { min-height: 68px }
+  .brand { font-size: 1.04rem; gap: .55rem }
+  .gem { width: 14px; height: 21px }
+  nav a { font-size: .93rem }
+  .body { display: block }
+  aside { display: none }
+  .hero::before {
+    background: linear-gradient(0deg,#071726fa 0%, #071726e8 34%, #07172666 67%, #0717260c 100%),
+                url("citadel.png") center 24% / 100% auto no-repeat;
+  }
+  .hero .wrap { padding-block: 145px 32px; min-height: 340px; justify-content: flex-end }
+  .hero p:last-child { max-width: 36ch; font-size: 1.04rem }
+  .footer { flex-wrap: wrap; padding-block: .8rem; gap:.3rem 1rem }
+}
+@media (max-width:420px) {
+  .header { flex-wrap: wrap; gap: 0; justify-content: center; padding-top:.82rem }
+  .header .brand { justify-content: center; width:100%; min-height:44px }
+  .header nav { gap: 2rem }
+}
+@media (prefers-reduced-motion:no-preference) { html { scroll-behavior:smooth } }
